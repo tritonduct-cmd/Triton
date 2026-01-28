@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 214 33% 6%;
+    --foreground: 210 33% 94%;
+
+    --card: 214 33% 11%;
+    --card-foreground: 210 33% 94%;
+
+    --popover: 214 33% 11%;
+    --popover-foreground: 210 33% 94%;
+
+    --primary: 173 80% 46%;
+    --primary-foreground: 214 33% 6%;
+
+    --secondary: 214 33% 16%;
+    --secondary-foreground: 210 33% 94%;
+
+    --muted: 214 33% 16%;
+    --muted-foreground: 210 15% 71%;
+
+    --accent: 33 100% 50%;
+    --accent-foreground: 214 33% 6%;
+
+    --destructive: 4 100% 59%;
+    --destructive-foreground: 210 33% 94%;
+
+    --border: 214 20% 20%;
+    --input: 214 20% 20%;
+    --ring: 173 80% 46%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --turquoise: 173 80% 46%;
+    --turquoise-glow: 173 80% 46%;
+    --orange: 33 100% 50%;
+    --red: 4 100% 59%;
+    --surface: 214 33% 11%;
+    --surface-elevated: 214 30% 14%;
+    
+    --gradient-turquoise: linear-gradient(135deg, hsl(173 80% 46%), hsl(173 80% 36%));
+    --gradient-hero: linear-gradient(180deg, hsl(214 33% 6%) 0%, hsl(214 33% 9%) 100%);
+    --shadow-turquoise: 0 0 40px -10px hsl(173 80% 46% / 0.4);
+    --shadow-card: 0 4px 24px -4px hsl(0 0% 0% / 0.3);
+  }
+
+  .dark {
+    --background: 214 33% 6%;
+    --foreground: 210 33% 94%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .glow-turquoise {
+    box-shadow: var(--shadow-turquoise);
+  }
+
+  .card-surface {
+    @apply bg-card rounded-xl border border-border;
+    box-shadow: var(--shadow-card);
+  }
+
+  .text-gradient-turquoise {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--turquoise)), hsl(173 80% 60%));
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+
+  .animate-glow-pulse {
+    animation: glowPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { 
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes glowPulse {
+    0%, 100% { 
+      box-shadow: 0 0 20px -5px hsl(173 80% 46% / 0.3);
+    }
+    50% { 
+      box-shadow: 0 0 40px -5px hsl(173 80% 46% / 0.5);
+    }
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+}
